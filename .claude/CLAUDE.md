@@ -17,3 +17,8 @@ Bahasa UI & komentar: Indonesia.
 # Privasi
 Jangan commit log-perubahan.txt, cadangan hosts, .lnk, atau tangkapan layar: semuanya memuat
 nama user, path absolut, dan daftar software komputer yang menjalankan skrip. Lihat .gitignore.
+
+# Installer
+Inno Setup 6: installer\Optimasi.iss. Nomor versi hanya di `#define VersiApp`; build dengan installeruild-installer.bat (hasil ke installer\dist, tidak di-commit).
+Pemasangan per-user ke %LOCALAPPDATA%\Programs\Optimasi: netspeed-tray.ps1 menulis setelan/posisi di $PSScriptRoot dan jalan tanpa admin, jadi Program Files akan gagal menulis.
+Skrip tidak menaikkan hak sendiri (hanya cek `net session`), jadi elevasi ditangani optimasi-menu.bat lewat Start-Process -Verb RunAs.
