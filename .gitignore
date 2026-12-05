@@ -19,3 +19,8 @@ opsi-*.png
 
 # Setelan lokal Claude Code
 .claude/settings.local.json
+
+# Hasil build installer
+installer/dist/
+installer/Output/
+*.exe

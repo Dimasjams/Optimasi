@@ -1,0 +1,23 @@
+Optimasi 1.0.0.0
+
+Paket ini memasang 15 skrip perawatan Windows 11: profil daya CPU untuk
+editing, pembersihan jaringan, uninstall bersih, pemasangan codec,
+penunjuk kecepatan di taskbar, dan pembuat proxy untuk DaVinci Resolve.
+
+YANG PERLU DIKETAHUI SEBELUM MEMASANG
+
+1. Skripnya mengubah setelan sistem: power plan, registry, file hosts,
+   dan menghapus aplikasi. Menu "Optimasi" akan meminta hak Administrator
+   lewat UAC saat skrip yang membutuhkannya dipilih.
+
+2. Setiap perubahan dicatat ke log-perubahan.txt di folder pemasangan,
+   lengkap dengan nilai SEBELUM diubah. Itu acuan untuk mengembalikan
+   keadaan secara manual bila perlu.
+
+3. Nilai bawaan beberapa skrip mengikuti PC penulisnya, misalnya folder
+   proxy D:\Proxy-HEVC. Sesuaikan lebih dulu bila drive Anda berbeda.
+
+4. Pemasangan bawaan bersifat per-user sehingga skrip dapat menulis log
+   dan setelan tanpa Administrator.
+
+Tidak ada jaminan apa pun. Gunakan dengan risiko sendiri.

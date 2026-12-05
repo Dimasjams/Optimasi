@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/Windows-11-0078D4?style=flat&logo=windows11&logoColor=white" alt="Windows 11"/>
   <img src="https://img.shields.io/badge/Shell-Batch%20%2B%20PowerShell-4D4D4D?style=flat&logo=powershell&logoColor=white" alt="Batch + PowerShell"/>
   <img src="https://img.shields.io/badge/Skrip-15-2563C9?style=flat" alt="15 skrip"/>
+  <img src="https://img.shields.io/badge/Installer-1.0.0.0-9999FF?style=flat&logo=windows&logoColor=white" alt="Installer 1.0.0.0"/>
   <img src="https://img.shields.io/badge/Bahasa-Indonesia-66CF4F?style=flat" alt="Bahasa Indonesia"/>
   <img src="https://img.shields.io/badge/Tampilan-progress%20bar%20ANSI-111114?style=flat" alt="Progress bar ANSI"/>
   <img src="https://img.shields.io/badge/Lisensi-MIT-F4F5F7?style=flat&labelColor=111114" alt="MIT"/>
@@ -62,7 +63,7 @@ codec, dan membuat proxy untuk footage yang terlalu berat didecode.
 - [NetSpeed](#netspeed)
 - [Uninstall bersih](#uninstall-bersih)
 - [Media dan render](#media-dan-render)
-- [Cara pakai](#cara-pakai)
+- [Pemasangan](#pemasangan)
 - [Tampilan progress](#tampilan-progress)
 - [Struktur proyek](#struktur-proyek)
 - [Catatan privasi](#catatan-privasi)
@@ -171,22 +172,96 @@ per item.
 
 ---
 
-## Cara pakai
+## Pemasangan
+
+Dua cara: pakai installer, atau langsung dari folder hasil clone.
+
+### Installer
+
+Unduh `Optimasi-Setup-v1.0.0.0.exe` dari [Releases](https://github.com/Dimasjams/Optimasi/releases),
+jalankan, selesai. Installer-nya **per-user** dan tidak meminta Administrator saat memasang —
+hak Administrator baru diminta lewat UAC saat skrip yang membutuhkannya dijalankan.
+
+| Yang dipasang | Ke mana |
+|---|---|
+| 15 skrip + `optimasi-menu.bat` | `%LOCALAPPDATA%\Programs\Optimasi` (bisa diubah ke Program Files di wizard) |
+| Pintasan **Optimasi**, **NetSpeed**, **Proxy untuk DaVinci Resolve**, **README** | Start Menu |
+| Ikon Desktop, NetSpeed saat Windows mulai | opsional, bawaannya mati |
+
+Uninstall lewat **Settings › Apps** akan ikut menghapus `log-perubahan.txt`,
+`netspeed-setelan.txt`, `netspeed-posisi.txt`, dan folder `hosts-cadangan` yang terbentuk
+saat skrip dijalankan.
+
+> [!NOTE]
+> Pemasangan per-user dipilih dengan sengaja: `netspeed-tray.ps1` menulis setelan dan posisinya
+> di samping file skripnya sendiri, dan skrip itu berjalan **tanpa** Administrator. Dipasang di
+> `Program Files`, penulisan itu akan gagal diam-diam.
+
+### Menu Optimasi
+
+Pintasan **Optimasi** membuka satu menu berisi semua skrip. Menu inilah yang menaikkan hak
+akses: pilihan yang butuh Administrator dijalankan lewat `Start-Process -Verb RunAs`, sedangkan
+NetSpeed dan pembuat proxy dijalankan biasa.
+
+```text
+   OPTIMASI  1.0.0.0
+   ------------------------------------------------------------
+
+   Profil CPU
+     1  Editing / render          profil daya khusus render
+     2  Batalkan profil editing   kembali ke Balanced
+     3  Boost halus               harian, EPP 50
+     4  Tenang                    kipas senyap, boost 99%
+     5  Normal                    setelan bawaan Windows
+
+   Jaringan
+     6  Flush jaringan aman       tanpa reset TCP/IP
+     7  Bersihkan hosts + DNS     cadangan dibuat dulu
+     8  NetSpeed di taskbar       tanpa Administrator
+
+   Uninstall bersih
+     9  CCleaner        10  Glary        11  Overwolf
+
+   Media
+     12 Pasang codec              winget / Microsoft Store
+     13 Buat proxy Resolve        tanpa Administrator
+     14 Stabilkan Resolve         matikan OC GPU
+
+   Lain-lain
+     L  Buka log perubahan        F  Buka folder        K  Keluar
+
+   Pilih: _
+```
+
+### Tanpa installer
 
 ```powershell
 git clone https://github.com/Dimasjams/Optimasi.git
 cd Optimasi
 ```
 
-Lalu **klik kanan** skrip yang diinginkan › **Run as administrator**.
-Untuk yang `.ps1`:
+Lalu **klik kanan** skrip yang diinginkan > **Run as administrator**, atau jalankan
+`installer\optimasi-menu.bat` yang sudah menangani UAC sendiri. Untuk yang `.ps1`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File resolve-stabil.ps1
 ```
 
 Semua hasil ditambahkan ke `log-perubahan.txt` di folder yang sama, termasuk nilai
-**[SEBELUM]** tiap setelan — itulah acuan untuk mengembalikan keadaan secara manual.
+**[SEBELUM]** tiap setelan - itulah acuan untuk mengembalikan keadaan secara manual.
+
+### Membangun installer sendiri
+
+Butuh Inno Setup 6:
+
+```powershell
+winget install JRSoftware.InnoSetup
+installer\build-installer.bat
+```
+
+Hasilnya di `installer\dist\Optimasi-Setup-v1.0.0.0.exe`. Nomor versi diatur di satu tempat,
+`#define VersiApp` pada [`installer/Optimasi.iss`](installer/Optimasi.iss) - nama file keluaran
+dan metadata versi pada `.exe` ikut dari situ.
 
 ---
 
@@ -233,7 +308,11 @@ Optimasi/
 ├── codec-mac.bat              codec via winget / Store
 ├── proxy-resolve.bat          proxy HEVC / ProRes
 ├── resolve-stabil.ps1         matikan OC GPU, Balanced
-└── .claude/CLAUDE.md          konvensi untuk kontributor
+├── installer/
+│   ├── Optimasi.iss           skrip Inno Setup (versi di #define VersiApp)
+│   ├── optimasi-menu.bat      menu + penaikan hak UAC
+│   ├── installer-sebelum.txt  peringatan yang tampil di wizard
+│   └── build-installer.bat    cari ISCC.exe lalu build ke dist\n└── .claude/CLAUDE.md          konvensi untuk kontributor
 ```
 
 ---
