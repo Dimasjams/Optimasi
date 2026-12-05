@@ -1,0 +1,21 @@
+# Log hasil jalan (memuat nama user, path lengkap, daftar software terpasang)
+log-perubahan.txt
+*.log
+
+# Cadangan hosts (memuat daftar domain yang diblokir di komputer pribadi)
+hosts-cadangan/
+*.bak
+
+# Shortcut Windows (menyimpan path absolut + serial volume komputer pembuat)
+*.lnk
+*.lnk.nonaktif
+
+# Setelan pribadi hasil pemakaian; yang dibagikan hanya contohnya
+netspeed-setelan.txt
+
+# Tangkapan layar pribadi (bisa memuat nama user / judul jendela)
+pratinjau-*.png
+opsi-*.png
+
+# Setelan lokal Claude Code
+.claude/settings.local.json

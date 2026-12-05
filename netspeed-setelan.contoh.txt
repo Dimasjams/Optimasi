@@ -1,0 +1,6 @@
+ikon=sedang
+gaya=kotak
+mode=tray
+tlayout=unduh
+thuruf=pixel
+twarna=mono
